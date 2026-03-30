@@ -1,0 +1,12 @@
+[Unit]
+Description=AI Security System
+After=network.target
+
+[Service]
+User=cibi
+WorkingDirectory=/home/cibi
+ExecStart=/usr/bin/python3 /home/cibi/auto_ai_security.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

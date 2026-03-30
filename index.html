@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Security Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f4f4;
+        }
+        h1 {
+            color: #222;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        img {
+            margin-top: 10px;
+            max-width: 420px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .live {
+            max-width: 640px;
+        }
+        .time {
+            color: #666;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Security Dashboard</h1>
+
+    <div class="card">
+        <h2>Live Camera Feed</h2>
+        <img class="live" src="http://YOUR_PI_IP:8080/video" alt="Live feed">
+    </div>
+
+    <div class="card">
+        <h2>Detection Events</h2>
+    </div>
+
+    {% for e in events %}
+    <div class="card">
+        <div><strong>Label:</strong> {{ e.label }}</div>
+        <div><strong>Score:</strong> {{ e.score }}</div>
+        <div class="time">{{ e.time }}</div>
+
+        {% if e.image %}
+        <div>
+            <img src="/uploads/{{ e.image }}" alt="Detection image">
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="card">No events yet.</div>
+    {% endfor %}
+</body>
+</html>
